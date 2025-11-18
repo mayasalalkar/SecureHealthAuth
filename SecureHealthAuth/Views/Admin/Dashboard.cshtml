@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h3 class="mb-3">Admin Dashboard</h3>
+<p class="mb-3">Welcome, @ViewBag.UserName!</p>
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <div class="border rounded p-3 text-center">
+            <h6>Manage Users</h6>
+            <p class="mb-2">Add new doctors, receptionists, and orthopedics staff.</p>
+            <a asp-action="AddUser" class="btn btn-primary btn-sm">Add New User</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,29 @@
+﻿@model SecureHealthAuth.Models.ViewModels.VerifyOtpViewModel
+@{
+    ViewData["Title"] = "Verify Your Email";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <h3 class="mb-3">Email Verification</h3>
+
+        <form asp-action="VerifyOtpForNewUser" method="post" class="border p-3 rounded">
+            <input type="hidden" asp-for="UserId" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+            <div class="mb-3">
+                <label asp-for="OtpCode" class="form-label"></label>
+                <input asp-for="OtpCode" class="form-control text-center" maxlength="6" />
+                <span asp-validation-for="OtpCode" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Verify &amp; Complete Setup</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
